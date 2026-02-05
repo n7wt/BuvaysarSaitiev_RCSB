@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --site-bg: #ffffff;
+    --header-bg: #ffffff;
+    --text-main: #0f172a;
+    --pattern-invert: 0;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Это сработает, когда next-themes добавит класс .dark к тегу <html> */
+  html.dark {
+    --site-bg: #020617;
+    --header-bg: #020617;
+    --text-main: #f8fafc;
+    --pattern-invert: 1;
+  }
+
+  html {
+    background-color: var(--site-bg) !important;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--text-main);
+  }
+
+  /* Хедер теперь жестко привязан к переменной */
+  header {
+    background-color: var(--header-bg) !important;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* Фикс для паттернов */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    filter: invert(var(--pattern-invert)) grayscale(100%);
+    /* ... остальные ваши стили для паттерна (opacity, image и т.д.) ... */
+  }
 }
